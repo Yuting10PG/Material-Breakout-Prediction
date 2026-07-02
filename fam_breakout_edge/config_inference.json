@@ -1,0 +1,8 @@
+{
+  "model": "./artifacts/fam_breakout_model.joblib",
+  "input": "C:/FAM_AI/process_live.csv",
+  "output": "./artifacts/fam_breakout_online_predictions.csv",
+  "poll_sec": 2,
+  "reset_output": false,
+  "once": false
+}

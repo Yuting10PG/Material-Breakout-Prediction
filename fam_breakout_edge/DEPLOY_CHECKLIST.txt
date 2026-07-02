@@ -1,0 +1,21 @@
+FAM Breakout AI - 工控机部署检查清单
+
+[文件准备]
+1) 已复制 fam_breakout_edge 整个文件夹到工控机（例如 C:\FAM_AI\fam_breakout_edge）
+2) artifacts\fam_breakout_model.joblib 已存在（如无则先训练）
+3) config_inference.json 中 input/model/output 路径已按工控机实际路径修改
+
+[联调前检查]
+4) input 文件存在且为 CSV
+5) input 包含 sample_process_live.csv 同样的列名
+6) input 数据由上位系统持续追加（而不是覆盖空文件）
+
+[启动验证]
+7) 启动 start_inference.bat 后，控制台可看到 risk_score 输出
+8) output CSV 持续新增记录（time, risk_score, alarm）
+9) 当输入异常工况时，alarm 可触发为 1
+
+[上线策略]
+10) 首版仅报警不联锁，记录误报/漏报
+11) 每周汇总新断裂样本，重训并替换模型包
+12) 阈值策略：漏报高则降阈值，误报高则升阈值
