@@ -1,0 +1,33 @@
+{
+  "model": "./artifacts/fam_breakout_tcn.pt",
+  "output": "./artifacts/fam_breakout_influxdb_predictions.csv",
+  "poll_sec": 2,
+  "threshold": null,
+  "influxdb": {
+    "url": "http://127.0.0.1:8086",
+    "token": "YOUR_INFLUXDB_TOKEN",
+    "org": "YOUR_ORG",
+    "bucket": "YOUR_BUCKET",
+    "measurement": "process_live",
+    "tag_filters": {}
+  },
+  "query_fields": [
+    "FAMCaliper",
+    "FAMRoll1_DancerPosition",
+    "FAMRoll2_DancerPosition",
+    "LineSpeed",
+    "Lower_1stRoll_WebTension",
+    "Omega_1stRoll_WebTension",
+    "SpindleRoll1_Diameter",
+    "SpindleRoll1_Speed",
+    "SpindleRoll1_Torque",
+    "SpindleRoll2_Diameter",
+    "SpindleRoll2_Speed",
+    "SpindleRoll2_Torque",
+    "UNW_FAM_BumpRoll_ActualVelocity",
+    "UNW_FAM_FIFE_Position",
+    "UNW_FAM_OmegaDancer_Position",
+    "UNW_FAM_OmegaMotor_Torque",
+    "Upper_1stRoll_WebTension"
+  ]
+}
